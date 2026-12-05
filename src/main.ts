@@ -186,12 +186,13 @@ function crash(o: Obstacle): void {
   p.vy = 300;
   p.grounded = false;
   p.jumped = true;
-  p.fish = 0;
   stats.streak = 0;
   shake = 0.3;
   audio.crash();
   puff(p.x + 10, p.y + 70, 16, ['#ffffff', '#e8ebf2', '#f7c744'], 240, 6);
+  // On square wheels a crash costs time only: the herring stays.
   if (p.level > 0) {
+    p.fish = 0;
     p.level--;
     stats.regressions++;
     announce(false);
