@@ -3,11 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Ride the Pelican Benchmark</title>
+    <meta
+      name="description"
+      content="Language models get asked to draw a pelican on a bicycle. Here you ride the drawing through Warszawa. Collect herring to get a better model, and beat the reindeer on a unicycle to the Palace of Culture."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Ride the Pelican Benchmark" />
+    <meta
+      property="og:description"
+      content="Language models get asked to draw a pelican on a bicycle. Here you ride the drawing through Warszawa. Collect herring to get a better model, and beat the reindeer on a unicycle to the Palace of Culture."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +22,40 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="5" name="Pelican on a bike"></advent-badge>
+    <main id="app">
+      <div id="stage">
+        <canvas id="game" aria-label="A pelican on a bike riding through Warszawa"></canvas>
+
+        <section id="intro" class="card">
+          <p class="line"><span class="who">prompt</span><span id="typed"></span><span class="caret"></span></p>
+          <p class="line reply" id="reply" hidden>
+            <span class="who model">pelican-nano-0.1b</span>Here is your pelican. The wheels are square. I did my best.
+          </p>
+          <div id="brief" hidden>
+            <p>
+              Ride it to the Palace of Culture. <b>Herring is training data</b>: collect enough and a better model
+              redraws the pelican. Hit something and it regresses. Get there before the reindeer on a unicycle.
+            </p>
+            <p class="keys"><kbd>Space</kbd>, <kbd>↑</kbd> or tap: jump. Vans and trams can be ridden over.</p>
+            <button id="go" type="button">Ride it</button>
+          </div>
+        </section>
+
+        <section id="results" class="card" hidden>
+          <h1>Benchmark results</h1>
+          <table>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="verdict"></p>
+          <dl id="stats"></dl>
+          <button id="again" type="button">Ride again</button>
+        </section>
+      </div>
+      <p id="foot">
+        <button id="sound" type="button" aria-pressed="true">Sound: on</button>
+        <span>A rideable take on the “pelican riding a bicycle” test for language models.</span>
+      </p>
+    </main>
   </body>
 </html>

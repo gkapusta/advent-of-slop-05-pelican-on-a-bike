@@ -1,0 +1,252 @@
+:root {
+  color-scheme: dark;
+  --ink: #1c2030;
+  --paper: #fbf9f3;
+  --night: #0d1330;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--night);
+  color: #dfe5f2;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overscroll-behavior: none;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* The badge sits in the top right corner. */
+  padding: 46px 0 0;
+}
+
+#stage {
+  position: relative;
+  line-height: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game {
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+.card {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  max-height: 92%;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 6px 7px 0 rgba(13, 19, 48, 0.55);
+  padding: 16px 18px;
+  line-height: 1.45;
+  font-size: 15px;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.card p {
+  margin: 0 0 10px;
+}
+
+.line {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.who {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+}
+
+.who.model {
+  background: #c8202f;
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--ink);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.keys {
+  color: #4b5263;
+  font-size: 13.5px;
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 1px 6px;
+  border: 1.5px solid var(--ink);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.card button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 9px 22px;
+  color: #fff;
+  background: #c8202f;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 var(--ink);
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #de3040;
+}
+
+.card button:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.card button:focus-visible,
+#sound:focus-visible {
+  outline: 3px solid #5ac8ff;
+  outline-offset: 3px;
+}
+
+#results h1 {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 18px;
+}
+
+#results table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+#results td {
+  padding: 5px 6px;
+  border-bottom: 1.5px solid #d9d4c6;
+}
+
+#results td:first-child {
+  width: 2.2em;
+  color: #6d7482;
+}
+
+#results td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#results tr.you td {
+  background: #fff1b8;
+  font-weight: 700;
+}
+
+#verdict {
+  font-weight: 600;
+}
+
+#stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 6px 14px;
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
+#stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+#stats dt {
+  color: #6d7482;
+}
+
+#stats dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+#foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 10px 12px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9aa6c4;
+  text-align: center;
+}
+
+#sound {
+  font: inherit;
+  color: #dfe5f2;
+  background: #1c2550;
+  border: 1.5px solid #3a4680;
+  border-radius: 7px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .card {
+    font-size: 13.5px;
+    padding: 12px 13px;
+  }
+  .line {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
