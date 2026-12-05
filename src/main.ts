@@ -18,7 +18,7 @@ interface Model {
 }
 
 const MODELS: readonly Model[] = [
-  { name: 'pelican-nano-0.1b', note: 'Square wheels. It did its best.', speed: 235, need: 12, verdict: 'Square wheels the whole way. Respect.' },
+  { name: 'pelican-nano-0.1b', note: 'Square wheels. It did its best.', speed: 235, need: 6, verdict: 'Square wheels the whole way. Respect.' },
   { name: 'pelican-mini', note: 'The wheels are round now.', speed: 290, need: 18, verdict: 'Round wheels, and legs that never reached the pedals. It coasted on belief.' },
   { name: 'pelican-base', note: 'It found the chain. Faster. Vans appear.', speed: 340, need: 26, verdict: 'A bicycle that works. Nobody expected that.' },
   { name: 'pelican-large', note: 'It has a pouch. Herring nearby gets scooped.', speed: 372, need: 34, verdict: 'It arrived with a pouch full of herring.' },
